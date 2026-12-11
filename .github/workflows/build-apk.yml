@@ -1,0 +1,29 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: 生成签名与构建配置
+        run: |
+          keytool -genkeypair -keystore keystore.jks -alias octodroid \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass octodroid2026 -keypass octodroid2026 \
+            -dname "CN=OctoDroid CN, O=Personal, C=CN"
+          printf 'STORE_FILE=%s/keystore.jks\nSTORE_PASSWORD=octodroid2026\nKEY_ALIAS=octodroid\nKEY_PASSWORD=octodroid2026\n' "$GITHUB_WORKSPACE" > signing.properties
+          printf 'ClientId=""\nClientSecret=""\n' > client.properties
+      - name: 编译 release
+        run: ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OctoDroid-CN-apk
+          path: app/build/outputs/apk/release/*.apk
