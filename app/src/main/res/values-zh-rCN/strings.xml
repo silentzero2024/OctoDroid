@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OctoDroid</string>
+    <string name="app_name">OctoDroid中文加强版</string>
 
     <!-- Common -->
     <string name="introduction">要充分使用本应用的全部功能，请点击下方按钮登录 GitHub。\n\n您也可以通过左侧滑出菜单浏览 GitHub 的部分内容。</string>
